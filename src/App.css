@@ -114,10 +114,42 @@
   -webkit-app-region: no-drag;
 }
 
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .state-label {
   font-size: 10px;
   font-weight: 600;
   opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.mute-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 10px;
+  line-height: 1;
+  padding: 1px 2px;
+  opacity: 0.4;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  -webkit-app-region: no-drag;
+}
+
+.mute-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.15);
+}
+
+.mute-btn:active {
+  transform: scale(0.9);
+}
+
+.mute-btn.muted {
+  opacity: 0.9;
 }
 
 .info-row {
@@ -136,13 +168,68 @@
   color: #7eb8da;
 }
 
+/* ===== Dog SVG ===== */
+.dog-container {
+  display: flex;
+  justify-content: center;
+  padding: 2px 4px 4px;
+}
+
+.dog-svg {
+  width: 88px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.06));
+}
+
+.theme-dark .dog-svg {
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.3));
+}
+
+.dog-tail {
+  transform-origin: 95px 62px;
+}
+
+.dog-tail.green {
+  animation: wagHappy 0.5s ease-in-out infinite alternate;
+}
+
+.dog-tail.red {
+  animation: wagSlow 1.2s ease-in-out infinite alternate;
+}
+
+.dog-tail.yellow {
+  animation: wag 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes wagHappy {
+  0%   { transform: rotate(-12deg); }
+  100% { transform: rotate(12deg); }
+}
+
+@keyframes wag {
+  0%   { transform: rotate(-6deg); }
+  100% { transform: rotate(6deg); }
+}
+
+@keyframes wagSlow {
+  0%   { transform: rotate(-4deg); }
+  100% { transform: rotate(4deg); }
+}
+
 /* ===== Themes ===== */
 .theme-dark {
-  color: #ccc;
+  color: #d0d0d0;
+  background: #1a1a20;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 4px 24px rgba(0,0,0,0.4);
 }
 
 .theme-light {
-  color: #333;
+  color: #222;
+  background: #f2f2f6;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 4px 24px rgba(0,0,0,0.1);
 }
 
 .theme-light .light {

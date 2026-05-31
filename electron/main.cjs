@@ -3,6 +3,19 @@ const path = require('path')
 const fs = require('fs')
 const os = require('os')
 
+let mainWin = null
+let tray = null
+
+const gotTheLock = app.requestSingleInstanceLock()
+if (!gotTheLock) { app.quit(); return }
+
+app.on('second-instance', () => {
+  if (mainWin) {
+    if (mainWin.isMinimized()) mainWin.restore()
+    mainWin.focus()
+  }
+})
+
 const TMP          = process.platform === 'win32' ? path.join(os.homedir(), '.claude') : '/tmp'
 const STATE_FILE   = path.join(TMP, 'cc_traffic_light_state')
 const PID_FILE     = path.join(TMP, 'cc_traffic_light_electron.pid')
@@ -165,7 +178,14 @@ function setupClaudeHooks() {
     { event: 'Stop',             matcher: '',               command: stateCmd('green')  },
     { event: 'PreToolUse',       matcher: 'AskUserQuestion', command: stateCmd('yellow') },
   ]
-  const EVENTS_TO_CLEAN = ['UserPromptSubmit', 'Stop', 'PreToolUse', 'Elicitation']
+  if (isWin) {
+    const exePath = process.execPath
+    HOOKS_TO_ADD.push({
+      event: 'SessionStart', matcher: '',
+      command: `cmd /c start \"\" \"${exePath}\"`,
+    })
+  }
+  const EVENTS_TO_CLEAN = ['UserPromptSubmit', 'Stop', 'PreToolUse', 'Elicitation', 'SessionStart']
 
   let settings = {}
   try {
@@ -184,9 +204,11 @@ function setupClaudeHooks() {
     const before = settings.hooks[event].length
     settings.hooks[event] = settings.hooks[event].filter(h => {
       if (!Array.isArray(h.hooks)) return true
-      return !h.hooks.some(hh =>
-        typeof hh.command === 'string' && hh.command.includes('cc_traffic_light_state')
-      )
+      return !h.hooks.some(hh => {
+        if (typeof hh.command !== 'string') return false
+        return hh.command.includes('cc_traffic_light_state') ||
+               hh.command.includes('CC 红绿灯.exe')
+      })
     })
     if (settings.hooks[event].length !== before) changed = true
     if (settings.hooks[event].length === 0) delete settings.hooks[event]
@@ -194,8 +216,13 @@ function setupClaudeHooks() {
 
   for (const { event, matcher, command } of HOOKS_TO_ADD) {
     if (!Array.isArray(settings.hooks[event])) settings.hooks[event] = []
-    settings.hooks[event].push({ matcher, hooks: [{ type: 'command', command }] })
-    changed = true
+    const alreadyExists = settings.hooks[event].some(h =>
+      Array.isArray(h.hooks) && h.hooks.some(hh => hh.command === command)
+    )
+    if (!alreadyExists) {
+      settings.hooks[event].push({ matcher, hooks: [{ type: 'command', command }] })
+      changed = true
+    }
   }
 
   if (changed) {
@@ -213,7 +240,6 @@ function setupClaudeHooks() {
 }
 
 let lastConfiguredSettingsPath = ''
-let mainWin = null
 
 function buildAppMenu(currentTheme) {
   return Menu.buildFromTemplate([
@@ -418,6 +444,7 @@ function createWindow() {
   })
 
   ipcMain.on('set-state', (_, state) => {
+    if (!['red', 'yellow', 'green'].includes(state)) return
     try { fs.writeFileSync(STATE_FILE, state); lastState = state } catch {}
   })
 
@@ -462,10 +489,6 @@ function createWindow() {
 
 app.whenReady().then(() => {
   try { fs.mkdirSync(TMP, { recursive: true }) } catch {}
-
-  if (process.platform !== 'win32') {
-    require('child_process').exec("pkill -f 'traffic_light.py'")
-  }
 
   setupClaudeHooks()
 
