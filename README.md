@@ -12,6 +12,10 @@ Claude Code 状态指示器 —— 一个悬浮在屏幕上的红绿灯，实时
 
 窗口极小（100×236 像素）、无边框透明、始终置顶、不占任务栏位置。拖到屏幕角落即可无感运行。
 
+## 参考
+在此抖音博主项目上修改，增加模型及其余额查询功能等
+https://github.com/freed85-xiaozai/Claude-Code-Traffic-Light-Prompt/releases/tag/v1.3.0
+
 ## 功能
 
 - 悬浮红绿灯，始终置顶于所有窗口之上
