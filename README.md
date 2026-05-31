@@ -33,13 +33,13 @@ https://github.com/freed85-xiaozai/Claude-Code-Traffic-Light-Prompt/releases/tag
 
 ### 下载预编译版本
 
-从 [Releases](../../releases) 页面下载最新的安装包（Windows `.exe`）。
+从 [Releases](https://github.com/Eric-stu/cc-traffic-light/releases) 页面下载最新的便携包（`CC红绿灯-v1.3.0-portable.zip`），解压后运行 `CC 红绿灯.exe` 即可。
 
 ### 从源码构建
 
 ```bash
 # 克隆仓库
-git clone https://github.com/<your-username>/cc-traffic-light.git
+git clone https://github.com/Eric-stu/cc-traffic-light.git
 cd cc-traffic-light
 
 # 安装依赖
