@@ -1,0 +1,158 @@
+.app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  transition: background 0.3s;
+}
+
+/* ===== Traffic Lights ===== */
+.lights {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+
+.lights.triple {
+  gap: 8px;
+}
+
+.light {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background: rgba(255,255,255,0.06);
+  -webkit-app-region: no-drag;
+}
+
+.light:hover {
+  transform: scale(1.08);
+}
+
+.light:active {
+  transform: scale(0.95);
+}
+
+/* Dots inside lights */
+.dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: block;
+  transition: all 0.2s ease;
+}
+
+/* Triple style - each light has fixed color */
+.light.red .dot {
+  background: radial-gradient(circle at 35% 35%, #ff6b6b, #8b0000);
+  opacity: 0.2;
+}
+.light.red.on .dot {
+  opacity: 1;
+  box-shadow: 0 0 20px 6px rgba(255,0,0,0.7);
+}
+
+.light.yellow .dot {
+  background: radial-gradient(circle at 35% 35%, #ffe066, #b8860b);
+  opacity: 0.2;
+}
+.light.yellow.on .dot {
+  opacity: 1;
+  box-shadow: 0 0 20px 6px rgba(255,200,0,0.7);
+}
+
+.light.green .dot {
+  background: radial-gradient(circle at 35% 35%, #6bff6b, #006400);
+  opacity: 0.2;
+}
+.light.green.on .dot {
+  opacity: 1;
+  box-shadow: 0 0 20px 6px rgba(0,255,0,0.7);
+}
+
+/* Single style - one light changes color */
+.light.single {
+  width: 56px;
+  height: 56px;
+}
+.light.single .red-on {
+  background: radial-gradient(circle at 35% 35%, #ff6b6b, #8b0000);
+  box-shadow: 0 0 24px 8px rgba(255,0,0,0.7);
+}
+.light.single .yellow-on {
+  background: radial-gradient(circle at 35% 35%, #ffe066, #b8860b);
+  box-shadow: 0 0 24px 8px rgba(255,200,0,0.7);
+}
+.light.single .green-on {
+  background: radial-gradient(circle at 35% 35%, #6bff6b, #006400);
+  box-shadow: 0 0 24px 8px rgba(0,255,0,0.7);
+}
+
+/* ===== Info Bar ===== */
+.info-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-size: 9px;
+  font-family: 'Microsoft YaHei', sans-serif;
+  text-align: center;
+  line-height: 1.4;
+  padding: 2px 4px;
+  -webkit-app-region: no-drag;
+}
+
+.state-label {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.info-row {
+  opacity: 0.7;
+}
+
+.info-row.model {
+  opacity: 0.6;
+}
+
+.info-row.balance {
+  color: #f0c060;
+}
+
+.info-row.stats {
+  color: #7eb8da;
+}
+
+/* ===== Themes ===== */
+.theme-dark {
+  color: #ccc;
+}
+
+.theme-light {
+  color: #333;
+}
+
+.theme-light .light {
+  background: rgba(0,0,0,0.04);
+}
+
+.theme-light .info-row.balance {
+  color: #b8860b;
+}
+
+.theme-light .info-row.stats {
+  color: #2a6496;
+}
